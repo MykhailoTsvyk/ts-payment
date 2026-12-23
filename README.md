@@ -10,7 +10,7 @@ It will use Stripe in test mode, so no real money is ever charged.
 
 | Part     | In use                                   | Planned                       |
 | -------- | ---------------------------------------- | ----------------------------- |
-| Client   | React 19, Vite, Tailwind CSS v4          | Stripe Elements               |
+| Client   | React 19, React Router, Vite, Tailwind CSS v4 | Stripe Elements               |
 | Server   | Express 5, Node.js                       | Stripe API, Better Auth, Zod  |
 | Database |                                          | PostgreSQL, Prisma            |
 | Shared   | TypeScript (strict mode), npm workspaces | Zod schemas                   |

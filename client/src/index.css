@@ -4,3 +4,36 @@
   --color-brand: #5b6b5d;
   --color-brand-dark: #4a584c;
 }
+
+::view-transition {
+  background-color: var(--color-gray-100);
+}
+
+::view-transition-old(root) {
+  animation: page-out 120ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 280ms ease-out 100ms both;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

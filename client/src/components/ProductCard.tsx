@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { formatPrice } from "../formatPrice";
 import type { Product } from "./types";
 
@@ -19,9 +20,14 @@ export default function ProductCard({ product }: ProductCardProps) {
       <p className="mt-1 grow text-sm text-stone-600">{product.description}</p>
       <div className="mt-4 flex items-center justify-between">
         <span className="font-semibold">{formatPrice(product.price)}</span>
-        <button className="cursor-pointer rounded-lg bg-brand px-3 py-1.5 text-sm font-medium text-stone-50 transition-colors hover:bg-brand-dark">
+        <Link
+          to="/product"
+          viewTransition
+          aria-label={`Buy ${product.name}`}
+          className="rounded-lg bg-brand px-3 py-1.5 text-sm font-medium text-stone-50 transition-colors hover:bg-brand-dark"
+        >
           Buy
-        </button>
+        </Link>
       </div>
     </article>
   );
