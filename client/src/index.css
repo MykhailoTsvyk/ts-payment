@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Custom design tokens: usable as bg-brand, text-brand, etc. */
 @theme {
-  --color-brand: #4f46e5;
+  --color-brand: #5b6b5d;
+  --color-brand-dark: #4a584c;
 }
