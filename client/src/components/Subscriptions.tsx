@@ -1,9 +1,9 @@
 import { useState } from "react";
 import SubscriptionCard from "./SubscriptionCard";
-import type { BillingInterval, Plan } from "./types";
+import type { BillingInterval, Subscription } from "./types";
 
 // Annual prices are 10 times the monthly price, so 2 months are free
-const plans: Plan[] = [
+const subscriptions: Subscription[] = [
   {
     id: "snooze",
     name: "Snooze",
@@ -66,8 +66,8 @@ export default function Subscriptions() {
           <div className="absolute right-[25%] bottom-0 size-44 rounded-full bg-emerald-300/70 blur-xl" />
         </div>
         <div className="flex flex-col items-center gap-5 md:flex-row md:items-stretch md:justify-center">
-          {plans.map((plan) => (
-            <SubscriptionCard key={plan.id} plan={plan} interval={interval} />
+          {subscriptions.map((subscription) => (
+            <SubscriptionCard key={subscription.id} subscription={subscription} interval={interval} />
           ))}
         </div>
       </div>

@@ -1,18 +1,18 @@
 import { formatPrice } from "../formatPrice";
-import type { BillingInterval, Plan } from "./types";
+import type { BillingInterval, Subscription } from "./types";
 
 interface SubscriptionCardProps {
-  plan: Plan;
+  subscription: Subscription;
   interval: BillingInterval;
 }
 
-export default function SubscriptionCard({ plan, interval }: SubscriptionCardProps) {
-  const price = plan.prices[interval];
+export default function SubscriptionCard({ subscription, interval }: SubscriptionCardProps) {
+  const price = subscription.prices[interval];
 
   return (
     <article className="flex w-full max-w-sm flex-col md:max-w-72 md:flex-1 rounded-2xl border border-white/70 bg-white/40 p-5 text-stone-800 shadow-sm backdrop-blur-xl transition-colors hover:bg-white/55">
-      <h3 className="font-semibold">{plan.name}</h3>
-      <p className="mt-1 grow text-sm text-stone-600">{plan.description}</p>
+      <h3 className="font-semibold">{subscription.name}</h3>
+      <p className="mt-1 grow text-sm text-stone-600">{subscription.description}</p>
       <p className="mt-6">
         <span className="text-3xl font-semibold tracking-tight">{formatPrice(price)}</span>
         <span className="text-stone-600"> / {interval === "annual" ? "year" : "month"}</span>

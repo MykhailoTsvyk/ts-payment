@@ -9,7 +9,7 @@ export interface Product {
 
 export type BillingInterval = "monthly" | "annual";
 
-export interface Plan {
+export interface Subscription {
   id: string;
   name: string;
   description: string;
