@@ -4,16 +4,16 @@ A demo store that sells imaginary extra time, as one-time purchases like "5 more
 
 It will use Stripe in test mode, so no real money is ever charged.
 
-**Status:** in progress. The storefront and the API skeleton are in place. Payments, accounts and the database are not built yet, so the Buy and Subscribe buttons do nothing for now.
+**Status:** in progress. The storefront and the API skeleton are in place. The database is set up, but the storefront does not read from it yet. Payments and accounts are not built, so the checkout and Subscribe buttons do nothing for now.
 
 ## Tech stack
 
-| Part     | In use                                   | Planned                       |
-| -------- | ---------------------------------------- | ----------------------------- |
-| Client   | React 19, React Router, Vite, Tailwind CSS v4 | Stripe Elements               |
-| Server   | Express 5, Node.js                       | Stripe API, Better Auth, Zod  |
-| Database |                                          | PostgreSQL, Prisma            |
-| Shared   | TypeScript (strict mode), npm workspaces | Zod schemas                   |
+| Part     | In use                                        | Planned                      |
+| -------- | --------------------------------------------- | ---------------------------- |
+| Client   | React 19, React Router, Vite, Tailwind CSS v4 | Stripe Elements              |
+| Server   | Express 5, Node.js                            | Stripe API, Better Auth, Zod |
+| Database | PostgreSQL (Neon), Prisma 8                   |                              |
+| Shared   | TypeScript (strict mode), npm workspaces      | Zod schemas                  |
 
 ## Roadmap
 
@@ -21,8 +21,9 @@ It will use Stripe in test mode, so no real money is ever charged.
 
 - [x] Client and server skeleton
 - [x] Product cards
-- [x] Subscription plans with a monthly/annual toggle
-- [ ] Products and plans stored in PostgreSQL and served by the API
+- [x] Subscriptions with a monthly/annual toggle
+- [x] Products and subscriptions stored in PostgreSQL
+- [ ] Products and subscriptions served by the API
 
 **One-time payments**
 
@@ -42,7 +43,7 @@ It will use Stripe in test mode, so no real money is ever charged.
 
 - [ ] Monthly and annual billing with Stripe Billing
 - [ ] Renewals and failed renewal payments
-- [ ] Cancelling and switching plans
+- [ ] Cancelling and switching subscriptions
 
 **Reliability**
 
@@ -52,11 +53,31 @@ It will use Stripe in test mode, so no real money is ever charged.
 
 ## Getting started
 
-```bash
-npm install
-cp server/.env.example server/.env   # first time only
-npm run dev
-```
+You need Node.js 24.11 or newer and a PostgreSQL 18 database, for example a free one from [Neon](https://neon.tech).
+
+1. Install the packages and create your settings file:
+
+   ```bash
+   npm install
+   cp server/.env.example server/.env
+   ```
+
+2. Set `DATABASE_URL` in `server/.env` to your database's connection string.
+
+3. Create the tables and add the products and subscriptions. Run the seed only once:
+
+   ```bash
+   cd server
+   npx prisma db migrate
+   npx tsx src/prisma/seed.ts
+   cd ..
+   ```
+
+4. Start the app:
+
+   ```bash
+   npm run dev
+   ```
 
 The client runs on http://localhost:5173 and the server on http://localhost:4000. In development, Vite forwards `/api/*` requests to the server.
 
@@ -72,6 +93,14 @@ Run these from the root folder.
 | `npm run typecheck` | Type-checks client and server        |
 | `npm run build`     | Builds client and server             |
 
+To change the database, edit `server/src/prisma/contract.prisma`, then run these in the `server` folder:
+
+```bash
+npx prisma contract emit
+npx prisma migration plan --name describe_the_change
+npx prisma db migrate
+```
+
 ## Structure
 
 ```
@@ -79,11 +108,13 @@ client/public/products/   product images
 client/src/
   pages/          full pages
   components/     header, footer, product and subscription sections, shared types
-  data/           placeholder products until the database is ready
+  data/           placeholder products until the API serves them
   api.ts          typed fetch wrapper
   formatPrice.ts  cents to dollars
   index.css       Tailwind import and theme colors
+server/migrations/        database migrations
 server/src/
+  prisma/       database contract, client and seed data
   routes/       API routes
   app.ts        middleware, routes and error handling
   config.ts     environment settings
