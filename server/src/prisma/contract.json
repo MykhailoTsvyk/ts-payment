@@ -193,23 +193,7 @@
                 }
               }
             },
-            "relations": {
-              "users": {
-                "cardinality": "1:N",
-                "on": {
-                  "localFields": [
-                    "id"
-                  ],
-                  "targetFields": [
-                    "subscriptionId"
-                  ]
-                },
-                "to": {
-                  "model": "UserSubscription",
-                  "namespace": "public"
-                }
-              }
-            },
+            "relations": {},
             "storage": {
               "fields": {
                 "annualPrice": {

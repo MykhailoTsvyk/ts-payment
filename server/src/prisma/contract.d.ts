@@ -368,8 +368,7 @@ export namespace Models {
     id: FieldOutputTypes['public']['Subscription']['id'];
     monthlyPrice: FieldOutputTypes['public']['Subscription']['monthlyPrice'];
     name: FieldOutputTypes['public']['Subscription']['name'];
-    users: public_UserSubscription[];
-    readonly [RelationKeys]?: 'users';
+    readonly [RelationKeys]?: never;
   };
   export type public_User = {
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
@@ -799,19 +798,7 @@ type ContractBase = Omit<
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
             };
-            readonly relations: {
-              readonly users: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'UserSubscription';
-                };
-                readonly cardinality: '1:N';
-                readonly on: {
-                  readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['subscriptionId'];
-                };
-              };
-            };
+            readonly relations: Record<string, never>;
             readonly storage: {
               readonly table: 'subscriptions';
               readonly namespaceId: 'public';
