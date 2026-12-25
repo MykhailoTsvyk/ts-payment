@@ -3,6 +3,7 @@ import cors from "cors";
 import { config } from "./config.js";
 import { healthRouter } from "./routes/health.js";
 import { productRouter } from "./routes/product.route.js";
+import { subscriptionRouter } from "./routes/subscription.route.js";
 
 export function createApp() {
   const app = express();
@@ -12,6 +13,7 @@ export function createApp() {
 
   app.use("/api/health", healthRouter);
   app.use("/api/products", productRouter);
+  app.use("/api/subscriptions", subscriptionRouter);
 
   // 404 for unknown API routes
   app.use((_req: Request, res: Response) => {
