@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { formatPrice } from "../formatPrice";
 import type { BillingInterval, Subscription } from "./types";
 
@@ -22,9 +23,14 @@ export default function SubscriptionCard({ subscription, interval }: Subscriptio
           ? `About ${formatPrice(price / 12)} a month`
           : "Billed every month"}
       </p>
-      <button className="mt-6 cursor-pointer rounded-lg bg-brand px-4 py-2 text-sm font-medium text-stone-50 transition-colors hover:bg-brand-dark">
+      <Link
+        to={`/subscriptions/${subscription.id}?interval=${interval}`}
+        viewTransition
+        aria-label={`Subscribe to ${subscription.name}`}
+        className="mt-6 rounded-lg bg-brand px-4 py-2 text-center text-sm font-medium text-stone-50 transition-colors hover:bg-brand-dark"
+      >
         Subscribe
-      </button>
+      </Link>
     </article>
   );
 }

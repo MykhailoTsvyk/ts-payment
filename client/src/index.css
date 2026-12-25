@@ -3,6 +3,13 @@
 @theme {
   --color-brand: #5b6b5d;
   --color-brand-dark: #4a584c;
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+
+  @keyframes shimmer {
+    to {
+      translate: 100%;
+    }
+  }
 }
 
 ::view-transition {

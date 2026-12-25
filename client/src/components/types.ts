@@ -15,3 +15,5 @@ export interface Subscription {
   description: string;
   prices: Record<BillingInterval, number>; // in cents
 }
+
+export type ItemType = "product" | "subscription";

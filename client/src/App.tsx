@@ -12,7 +12,8 @@ const router = createBrowserRouter([
     ),
     children: [
       { path: "/", element: <HomePage /> },
-      { path: "/product", element: <ProductPage /> },
+      { path: "/products/:id", element: <ProductPage type="product" /> },
+      { path: "/subscriptions/:id", element: <ProductPage type="subscription" /> },
     ],
   },
 ]);

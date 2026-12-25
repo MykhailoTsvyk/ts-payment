@@ -23,7 +23,7 @@ It will use Stripe in test mode, so no real money is ever charged.
 - [x] Product cards
 - [x] Subscriptions with a monthly/annual toggle
 - [x] Products and subscriptions stored in PostgreSQL
-- [ ] Products and subscriptions served by the API
+- [x] Products and subscriptions served by the API
 
 **One-time payments**
 
@@ -106,12 +106,12 @@ npx prisma db migrate
 ```
 client/public/products/   product images
 client/src/
-  pages/          full pages
-  components/     header, footer, product and subscription sections, shared types
-  data/           placeholder products until the API serves them
-  api.ts          typed fetch wrapper
-  formatPrice.ts  cents to dollars
-  index.css       Tailwind import and theme colors
+  pages/             full pages
+  components/        header, footer, product and subscription sections, shared types
+  api.ts             typed fetch wrapper
+  formatDuration.ts  minutes to days, hours or minutes
+  formatPrice.ts     cents to dollars
+  index.css          Tailwind import and theme colors
 server/migrations/        database migrations
 server/src/
   prisma/       database contract, client and seed data
