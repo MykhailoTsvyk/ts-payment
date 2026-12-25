@@ -1,7 +1,7 @@
 import { Router } from "express";
+import { getProduct, listProducts } from "../controllers/product.controller.js";
 
-export const productRouter = Router()
+export const productRouter = Router();
 
-productRouter.get("/latest-products", (req, res) => {
-
-})
+productRouter.get("/", listProducts);
+productRouter.get("/:id", getProduct);

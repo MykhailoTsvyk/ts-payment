@@ -116,6 +116,8 @@ server/migrations/        database migrations
 server/src/
   prisma/       database contract, client and seed data
   routes/       API routes
+  controllers/  read the request, send the response
+  services/     business logic and database queries
   app.ts        middleware, routes and error handling
   config.ts     environment settings
   index.ts      starts the server
