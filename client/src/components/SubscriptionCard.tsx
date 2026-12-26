@@ -25,7 +25,6 @@ export default function SubscriptionCard({ subscription, interval }: Subscriptio
       </p>
       <Link
         to={`/subscriptions/${subscription.id}?interval=${interval}`}
-        viewTransition
         aria-label={`Subscribe to ${subscription.name}`}
         className="mt-6 rounded-lg bg-brand px-4 py-2 text-center text-sm font-medium text-stone-50 transition-colors hover:bg-brand-dark"
       >

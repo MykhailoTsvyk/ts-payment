@@ -16,11 +16,11 @@
   background-color: var(--color-gray-100);
 }
 
-::view-transition-old(root) {
+::view-transition-old(.page-exit) {
   animation: page-out 120ms ease-in both;
 }
 
-::view-transition-new(root) {
+::view-transition-new(.page-enter) {
   animation: page-in 280ms ease-out 100ms both;
 }
 

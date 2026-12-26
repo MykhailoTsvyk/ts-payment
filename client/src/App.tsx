@@ -1,16 +1,32 @@
-import { createBrowserRouter, Outlet, RouterProvider, ScrollRestoration } from "react-router";
+import { ViewTransition } from "react";
+import {
+  createBrowserRouter,
+  Outlet,
+  RouterProvider,
+  ScrollRestoration,
+  useLocation,
+} from "react-router";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProductPage from "./pages/ProductPage";
 
+function RootLayout() {
+  const { pathname } = useLocation();
+
+  return (
+    <>
+      <ScrollRestoration />
+      {/* the key makes the old page exit and the new one enter, instead of morphing between them */}
+      <ViewTransition key={pathname} enter="page-enter" exit="page-exit" default="none">
+        <Outlet />
+      </ViewTransition>
+    </>
+  );
+}
+
 const router = createBrowserRouter([
   {
-    element: (
-      <>
-        <ScrollRestoration />
-        <Outlet />
-      </>
-    ),
+    element: <RootLayout />,
     children: [
       { path: "/", element: <HomePage /> },
       { path: "/products/:id", element: <ProductPage type="product" /> },

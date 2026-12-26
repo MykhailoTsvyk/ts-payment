@@ -19,7 +19,6 @@ export default function ProductPage({ type }: ProductPageProps) {
       <main className="mx-auto w-full max-w-5xl grow px-5 py-10 md:py-16">
         <Link
           to="/"
-          viewTransition
           className="text-sm text-stone-600 transition-colors hover:text-stone-900"
         >
           ← Back to store

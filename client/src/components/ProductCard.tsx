@@ -22,7 +22,6 @@ export default function ProductCard({ product }: ProductCardProps) {
         <span className="font-semibold">{formatPrice(product.price)}</span>
         <Link
           to={`/products/${product.id}`}
-          viewTransition
           aria-label={`Buy ${product.name}`}
           className="rounded-lg bg-brand px-3 py-1.5 text-sm font-medium text-stone-50 transition-colors hover:bg-brand-dark"
         >
