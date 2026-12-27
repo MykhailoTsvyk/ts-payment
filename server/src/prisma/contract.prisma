@@ -19,6 +19,13 @@ enum SubscriptionStatus {
   canceled   = "canceled"
 }
 
+enum OrderStatus {
+  @@type("pg/text@1")
+  pending  = "pending"
+  paid     = "paid"
+  canceled = "canceled"
+}
+
 model User {
   id               Int                @id @default(autoincrement())
   email            String             @unique
@@ -26,6 +33,7 @@ model User {
   name             String?
   stripeCustomerId String?            @unique
   subscriptions    UserSubscription[]
+  orders           Order[]
   createdAt        DateTime           @default(now())
 
   @@map("users")
@@ -69,4 +77,23 @@ model UserSubscription {
 
   @@index([userId])
   @@map("user_subscriptions")
+}
+
+model Order {
+  id                    String      @id // random UUID, so guests cannot guess other orders
+  user                  User?       @relation(fields: [userId], references: [id])
+  userId                Int?
+  email                 String
+  product               Product     @relation(fields: [productId], references: [id])
+  productId             String
+  amount                Int // in cents, fixed when the order is created
+  currency              String
+  status                OrderStatus
+  idempotencyKey        String      @unique
+  stripePaymentIntentId String?     @unique
+  createdAt             DateTime    @default(now())
+  paidAt                DateTime?
+
+  @@index([userId])
+  @@map("orders")
 }
