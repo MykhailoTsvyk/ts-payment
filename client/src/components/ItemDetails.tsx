@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import { api, ApiError } from "../api";
 import { formatDuration } from "../formatDuration";
 import { formatPrice } from "../formatPrice";
@@ -22,6 +23,7 @@ interface ItemView {
   facts: { label: string; value: string }[];
   price: string;
   period?: string;
+  checkoutPath?: string;
 }
 
 interface ItemDetailsProps {
@@ -40,7 +42,7 @@ async function loadItem(type: ItemType, id: string, signal: AbortSignal): Promis
 // format a product or subscription to one single shape to avoid extra checks in tsx
 function toView(item: Item, interval: BillingInterval): ItemView {
   if (item.type === "product") {
-    const { name, description, image, minutes, price } = item.product;
+    const { id, name, description, image, minutes, price } = item.product;
     return {
       name,
       description,
@@ -51,6 +53,7 @@ function toView(item: Item, interval: BillingInterval): ItemView {
         { label: "Payment", value: "One time" },
       ],
       price: formatPrice(price),
+      checkoutPath: `/checkout/${id}`,
     };
   }
 
@@ -156,12 +159,22 @@ export default function ItemDetails({ type, id, interval }: ItemDetailsProps) {
             <span className="text-3xl font-semibold tracking-tight">{view.price}</span>
             {view.period && <span className="text-stone-600"> / {view.period}</span>}
           </p>
-          <button
-            type="button"
-            className="mt-4 w-full cursor-pointer rounded-lg bg-brand px-4 py-3 font-medium text-stone-50 transition-colors hover:bg-brand-dark"
-          >
-            Proceed to checkout
-          </button>
+          {view.checkoutPath ? (
+            <Link
+              to={view.checkoutPath}
+              className="mt-4 block rounded-lg bg-brand px-4 py-3 text-center font-medium text-stone-50 transition-colors hover:bg-brand-dark"
+            >
+              Proceed to checkout
+            </Link>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="mt-4 w-full rounded-lg bg-brand px-4 py-3 font-medium text-stone-50 opacity-50"
+            >
+              Subscriptions coming soon
+            </button>
+          )}
           <p className="mt-3 text-center text-sm text-stone-600">Demo store. No real money is charged.</p>
         </div>
       </article>

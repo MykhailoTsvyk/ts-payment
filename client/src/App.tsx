@@ -6,6 +6,7 @@ import {
   ScrollRestoration,
   useLocation,
 } from "react-router";
+import CheckoutPage from "./pages/CheckoutPage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProductPage from "./pages/ProductPage";
@@ -31,6 +32,7 @@ const router = createBrowserRouter([
       { path: "/", element: <HomePage /> },
       { path: "/products/:id", element: <ProductPage type="product" /> },
       { path: "/subscriptions/:id", element: <ProductPage type="subscription" /> },
+      { path: "/checkout/:productId", element: <CheckoutPage /> },
       { path: "*", element: <NotFoundPage /> },
     ],
   },
